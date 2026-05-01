@@ -1,0 +1,112 @@
+.form-section {
+  padding: 2rem .5rem;
+}
+form {
+  /* width: clamp(250px,100%,500px); */
+  width: fit-content;
+  gap: 2rem;
+  color: white;
+  background-color: rgb(22, 22, 22);
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  border: 1px solid gray;
+  
+}
+form > span {
+  font-size: 2rem;
+  font-weight: bold;
+}
+input,
+textarea {
+  background-color: rgb(60, 60, 60);
+  box-sizing: border-box;
+  padding: 15px;
+  font-size: 1rem;
+  border: 1px solid gray;
+  border-radius: 10px;
+  color: white;
+  resize: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgb(213, 213, 213);
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color:  var(--color-accent-primary);
+}
+.names {
+  gap: 1rem;
+  border: none;
+  grid-template-columns: 1fr 1fr;
+  
+}
+.names > input{
+  min-width: 100px;
+}
+.classes,
+.subjects {
+  background-color: rgb(60, 60, 60);
+  padding: 1rem;
+  border-radius: 10px;
+  gap: 1.5rem;
+  border: 1px gray solid;
+}
+.classes > span,
+.subjects > span {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.classes > div,
+.subjects > div {
+  gap: 5px;
+
+}
+.classes > div label,
+.subjects > div label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgb(22, 22, 22);
+  padding: 8px 10px;
+  border-radius: 10px ;
+  color: rgb(213, 213, 213);
+  border: 2px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+input[type="checkbox"] , input[type="radio"] {
+  accent-color: var(--color-accent-primary);
+}
+.checkable:has(input:checked) {
+  border-color: var(--color-accent-primary);
+}
+.Submit-form{
+    background-color: var(--color-accent-primary);
+    border: none;
+    font-size: 1.2rem;
+    color: white;
+    font-weight: bold;
+    border-radius: inherit;
+    padding: 10px 0;
+    transition: transform .3s ease;
+}
+.Submit-form:hover{
+opacity: .8;
+}
+.Submit-form:active{
+    transform: scale(.9);
+}
+#sub-error{
+    font-size: 1rem;
+    color: rgb(255, 65, 65);
+    display: none;
+}
+textarea::-webkit-scrollbar{
+  display: none;
+}
+
+header > .cta{
+  visibility: hidden !important;
+}

@@ -1,0 +1,156 @@
+.location-section {
+  color: white;
+  gap: 2rem;
+  padding: 2rem 5% 8rem 5%;
+}
+.loc-container {
+  display: flex;
+  justify-content: center;
+    flex-direction: column;
+
+  text-align: center;
+  box-shadow: 0px 0px 10px rgb(68, 68, 68);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ifram-wrapper {
+  min-width: 200px;
+  aspect-ratio: 1/1;
+  flex: 1;
+  padding: 0 ;
+  margin: 0;
+}
+
+.ifram-wrapper iframe {
+  min-width: 100%;
+  margin: 0;
+  border: none;
+
+  background-color: #8daea1;
+}
+.loc-left {
+  min-width: 200px;
+  aspect-ratio: 1/1;
+  flex: 1;
+  background-color: #1d1d1d;
+}
+
+.loc-left-inner {
+  gap: 1rem;
+  padding: 2rem 5%;
+}
+.loc-left-inner h4 {
+  font-size: 1.5rem;
+}
+
+.loc-left-inner > p {
+  font-size: 0.8rem;
+  color: rgb(157, 157, 157);
+
+  line-height: 1.7;
+  margin: 0 0 1rem 0;
+  padding: 0 0 2rem 0;
+
+  border-bottom: 1px solid rgba(157, 157, 157, 0.247);
+}
+
+.loc-left-inner strong {
+  font-size: 0.8rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.loc-num-em {
+  gap: 1rem;
+}
+.loc-num-em svg {
+  color: var(--color-accent-primary);
+}
+
+.loc-num-em div > :first-child {
+  font-size: 1.4rem;
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+  margin-bottom: 10px;
+}
+.loc-num-em div > :last-child {
+  transition: opacity 0.3s ease;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent-primary);
+}
+.loc-num-em div > *:hover,
+.con-card a:hover {
+  opacity: 0.2;
+  text-decoration: underline;
+}
+
+.contact-section {
+  gap: 2rem;
+  background-color: #101010;
+  padding: 2rem 0 8rem 0;
+}
+.con-container {
+  gap: 5rem;
+  padding: 0 5%;
+}
+.con-card {
+  flex: 1;
+  min-width: 180px;
+  max-width: 250px;
+  gap: 0.8rem;
+  color: white;
+
+  background-color: #1c1c1c;
+  padding: 1rem 1rem 2rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgb(68, 68, 68);
+}
+.con-card svg {
+  color: var(--color-accent-primary);
+}
+.con-card h5 {
+  font-size: 1.2rem;
+  margin: 0.5rem 0.5rem 0;
+}
+.con-card p {
+  font-size: 0.7rem;
+  color: rgb(157, 157, 157);
+  line-height: 1.7;
+  max-width: 30ch;
+}
+.con-card a {
+  color: var(--color-accent-primary);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+  font-size: 0.8rem;
+}
+
+@media screen and (min-width: 768px) {
+  .loc-left {
+    padding: 0 0 0 1rem;
+  }
+  .loc-container{
+    flex-direction: row;
+  }
+  .con-container {
+    gap: 0rem;
+  }
+  .con-card {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 1rem 3rem;
+  }
+  .con-card-ctr {
+    border-left: 1px solid rgba(157, 157, 157, 0.247);
+    border-right: 1px solid rgba(157, 157, 157, 0.247);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .loc-left {
+    padding: 0 0 0 2rem;
+  }
+}

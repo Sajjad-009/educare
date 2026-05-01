@@ -1,0 +1,2 @@
+add loading screen for 1 - 2s in the starting 
+add real counter animation in counter in home page 

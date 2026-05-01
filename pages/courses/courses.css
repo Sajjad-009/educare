@@ -1,0 +1,266 @@
+/* ============================= subjects section ====================================== */
+
+.subjects-section {
+  padding: 2rem 0 8rem 0;
+  box-sizing: border-box;
+  background: rgb(16, 16, 16);
+}
+.sub-container {
+  padding: 0 5%;
+  gap: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.sub-frame {
+  width: 100%;
+  color: white;
+  text-align: center;
+  box-sizing: border-box;
+  gap: 2rem;
+  background-color: transparent;
+}
+.sub-holder {
+  border-radius: 10px;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  border: 1px solid rgb(84, 84, 84);
+  background-color: rgb(34, 34, 34);
+}
+.sub-holder h4 {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.632);
+  color: var(--color-accent-primary);
+}
+
+.sub-holder h4 sup {
+  font-size: 1rem;
+}
+.sub-cards {
+  grid-template-columns: repeat(auto-fit, minmax(120px, auto));
+
+  place-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.sub-card {
+  gap: 0.6rem;
+  /* max-width: 150px; */
+  background-color: rgb(0, 0, 0);
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  border-radius: 10px;
+  width: 100%;
+  border: 1px solid rgb(55, 55, 55);
+  box-shadow:
+    inset 0px 0px 5px gray,
+    0px 0px 20px rgb(25, 25, 25);
+}
+
+.sub-card svg {
+  width: 3rem;
+  margin-bottom: 1rem;
+}
+.sub-card h5 {
+  font-size: 0.8rem;
+}
+.sub-card span {
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+/* ============================= faculty section ====================================== */
+.faculty-section {
+  gap: 1rem;
+}
+.faculty-section > p {
+  color: var(--color-accent-primary);
+  padding: 0 0.6rem;
+  margin-bottom: 1rem;
+}
+.fac-container {
+  grid-template-columns: repeat(auto-fit, minmax(170px, auto));
+  place-items: center;
+  place-content: center;
+  gap: 1rem;
+  row-gap: 2rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+.fac-card {
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.fac-card > img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+   aspect-ratio: 1/1;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: 0px 0px 20px rgb(21, 21, 21);
+}
+.fac-card > h4 {
+  color: rgb(231, 231, 231);
+  font-size: 0.9rem;
+}
+.fac-card > span {
+  color: var(--color-accent-primary);
+  font-size: 0.8rem;
+}
+.fac-card > p {
+  font-size: 0.6rem;
+  color: rgb(208, 208, 208);
+  margin: 8px 0;
+  max-width: 32ch;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.social-icons {
+  gap: 5px;
+}
+.social-icons a {
+  display: grid;
+}
+.social-icons a:hover svg {
+  color: var(--color-accent-primary);
+}
+.social-icons > a > svg {
+  width: 1.3rem;
+  color: rgb(99, 99, 99);
+
+  display: inline-block;
+}
+
+/* ============================= wcu section ====================================== */
+
+.wcu-section {
+  background-color: #212121;
+  padding: 2rem 2%;
+}
+.wcu-container {
+  background-color: rgb(20, 20, 20);
+  padding: 5rem 5% 2rem 5%;
+  color: white;
+
+  border-radius: 10px;
+}
+.wcu-cards {
+  gap: 2rem;
+}
+.wcu-container > span {
+  color: rgb(131, 131, 131);
+}
+.wcu-container > h3 {
+  margin: 0 0 1rem 0;
+}
+.wcu-container > h3 > span {
+  color: var(--color-accent-primary);
+}
+.wcu-card {
+  flex: 1;
+  min-width: 200px;
+  gap: 2rem;
+  border-radius: 10px;
+
+  background-color: black;
+  padding: 2rem 1rem 4rem 1rem;
+
+  border: 1px solid #ffffff29;
+  box-shadow: 0px 0px 10px rgba(84, 84, 84, 0.292);
+}
+.wcu-card > svg {
+  color: var(--color-accent-primary);
+  width: 30px;
+}
+.wcu-card h5 {
+  color: #d1d1d1;
+  font-size: 1.2rem;
+}
+.wcu-card p {
+  color: #848484;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+@media screen and (min-width: 768px) {
+  .wcu-cards {
+    gap: 2rem;
+  }
+  .wcu-card {
+    min-width: 280px;
+  }
+}
+@media screen and (min-width: 800px) {
+  .wcu-cards {
+    gap: 1rem;
+  }
+}
+@media screen and (min-width: 1024px) {
+}
+@media screen and (min-width: 1200px) {
+  .sub-container {
+    padding: 0 20%;
+  }
+  .fac-container {
+    padding: 2rem 15%;
+    row-gap: 2rem;
+    column-gap: 3rem;
+  }
+  .fac-card {
+    justify-content: start;
+    align-items: start;
+    text-align: start;
+  }
+
+  .fac-card > p {
+    margin: 10px 0 5px 0;
+  }
+  .social-icons {
+    gap: 3px;
+  }
+  .social-icons a {
+    padding: 0;
+  }
+  .social-icons svg {
+    width: 15px;
+    padding: 0;
+  }
+
+  .wcu-cards {
+    padding: 2rem 10%;
+  }
+}
+@media screen and (min-width: 1450px) {
+  .fac-container {
+    padding: 2rem 20%;
+    gap: 2rem;
+  }
+  .wcu-cards {
+    padding: 2rem 10%;
+  }
+}
+
+/* @media (hover: none) and (pointer: coarse) {
+  .sub-changer:hover > ul {
+  display: none;
+}
+.sub-changer:hover svg {
+  transform: rotateZ(180deg);
+  background-color: rgba(59, 59, 59, 0);
+  color: var(--color-bg-muted);
+}
+.sub-changer:hover > div {
+  opacity: .5;
+  transition: all 0.3s ease;
+}
+} */

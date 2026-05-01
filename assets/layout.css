@@ -1,0 +1,631 @@
+:root {
+  --header-height-mobile: 80px;
+  --header-height-tab: 90px;
+  --header-height-pc: 80px;
+
+  /* === Fluid Font Sizes (min | fluid | max) === */
+  --font-size-h1: clamp(1.75rem, 3vw, 2.8rem); /* hero main heading */
+  --font-size-h2: clamp(1.5rem, 2.5vw, 1.75rem); /* section headings */
+
+  --font-size-body-sm: clamp(0.875rem, 0.9vw, 0.875rem); /* meta, captions */
+
+  /* === Brand / Accent Colors === */
+  --color-accent-primary: #09a563; /* Main brand green (CTA, highlights) */
+  --color-accent-soft: #e6f6ef; /* Light green background (sections, cards) */
+
+  /* === Base Backgrounds === */
+  --color-bg-primary: #ffffff; /* Main background */
+  --color-bg-secondary: #f7f9f8; /* Alternate section background */
+  --color-bg-muted: #eef2f0; /* Subtle panels, dividers */
+
+  /* === Text Colors === */
+  --color-text-primary: #1f2933; /* Headings */
+  --color-text-inverse: #ffffff; /* Text on dark / accent backgrounds */
+
+  /* === Border & Line Colors === */
+  --color-border-muted: #d1d5db; /* Stronger borders */
+
+  /* === Shadow (Optional tokens) === */
+  --shadow-soft: 0 0 10px rgba(0, 0, 0, 0.1);
+  --shadow-hard: 0 0 10px rgba(0, 0, 0, 0.5);
+
+  /* whatsapp colors */
+  --color-whatsapp-g: #0cc143;
+  --color-whatsapp-w: #ffffff;
+
+  /* responsiveness classes */
+  --min-width-footer: 200px;
+  --gap-footer-links: 2rem;
+
+  --transparent-bg: rgba(0, 0, 0, 0.8);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  width: 100%;
+  scroll-behavior: smooth;
+
+  background-color: black;
+}
+html {
+  overflow-x: hidden;
+}
+
+ul {
+  list-style: none;
+}
+img {
+  user-select: none;
+}
+
+svg {
+  display: grid;
+}
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+  display: inline-block;
+}
+
+/* ============================= loader ====================================== */
+
+.loading-screen {
+  display: flex;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  height: 100%;
+  width: 100vw;
+  background-color: rgb(0, 0, 0);
+
+  z-index: 100;
+
+  transition:
+    height 1s ease,
+    opacity 0.5s ease;
+}
+.loading-screen.shrink {
+  height: 0;
+  overflow: hidden;
+}
+.loader {
+  display: flex;
+  height: 5rem;
+  aspect-ratio: 1;
+  background-color: #17171700;
+
+  border-radius: 50%;
+  position: relative;
+
+  font-size: 1rem;
+  color: white;
+}
+.loader.hide-it {
+  opacity: 0;
+}
+.loader::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+  height: 100%;
+
+  border-left: 4px solid rgba(255, 255, 255, 0.145);
+  border-right: 4px solid rgba(255, 255, 255, 0.145);
+  border-top: 4px solid var(--color-accent-primary);
+  border-bottom:4px solid var(--color-accent-primary);
+  border-radius: 50%;
+
+  z-index: -1;
+
+  animation: spin 1s infinite ease;
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ============================= header ====================================== */
+
+header {
+  width: 100%;
+  height: var(--header-height-mobile);
+  padding: 1rem 1rem;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-soft);
+  z-index: 99;
+  background-color: rgb(31, 31, 31);
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(83, 83, 83);
+}
+/* ============================= menu toggle button ====================================== */
+
+.menu-toggle {
+  /* display: flex; */
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid rgb(48, 48, 48);
+  background-color: #171717;
+}
+.menu-toggle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: white;
+}
+
+/* ============================= logo ====================================== */
+.logo-holder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.logo-holder img {
+  width: 3rem;
+  display: none;
+}
+.logo-holder h4 {
+  color: white;
+  font-size: 1rem;
+  display: none;
+}
+
+/* ============================= nav ====================================== */
+
+nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  transform: translateX(-100%);
+  transition: 0.3s ease;
+}
+nav > ul {
+  width: clamp(190px, 70%, 300px);
+  height: 100%;
+  gap: 0.3rem;
+
+  padding: 2rem 1rem;
+  border-radius: 0 10px 10px 0;
+  box-sizing: border-box;
+  flex-direction: column;
+
+  background-color: rgb(0, 0, 0);
+
+  border: 1px solid rgb(112, 112, 112);
+  border-left: none;
+  box-shadow: var(--shadow-hard);
+
+  overflow-y: scroll;
+}
+.menu-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  color: white;
+  font-weight: var(--font-weight-bold);
+}
+.menu-close {
+  margin-left: auto;
+  padding: 3px;
+  border-radius: 5px;
+  color: white;
+  border: 1px solid rgb(48, 48, 48);
+  background-color: #171717;
+}
+.menu-close svg {
+  width: 20px;
+  height: 20px;
+}
+.menu-links {
+  font-size: 1rem;
+  padding: 10px 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-bottom: solid 1px #6b72802d;
+  color: rgb(235, 235, 235);
+  line-height: 1;
+}
+.list-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  display: none;
+}
+.down-arrow {
+  margin-left: auto;
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  border-radius: 5px;
+  transition: all 0.2s ease;
+  display: none;
+}
+.menu-links a {
+  color: rgb(176, 176, 176);
+  text-decoration: none;
+}
+.menu-links svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.menu-links svg[class*="bi-"] {
+  transform: scale(0.9);
+}
+.dropdown {
+  list-style: "";
+  padding: 1rem 0 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: normal;
+  transition: all 0.3s ease;
+}
+.dropdown li {
+  border-radius: 10px;
+  line-height: 1;
+}
+.dropdown li a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.dropdown li svg {
+  width: 16px;
+  height: 16px;
+}
+.dropdown.open {
+  display: none;
+}
+.dropdown li:hover {
+  background-color: var(--color-accent-primary);
+  color: var(--color-bg-muted);
+}
+.dropdown li:hover a {
+  color: var(--color-bg-muted);
+}
+
+/* ============================= whatsApp button ====================================== */
+
+header .cta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 15px 8px 5px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-sizing: border-box;
+  background-color: var(--color-accent-primary);
+
+  color: var(--color-accent-soft);
+  border: 2px solid var(--color-accent-primary);
+  box-shadow: var(--shadow-hard);
+}
+header .cta svg {
+  width: 25px;
+  height: 25px;
+  color: var(--color-accent-soft);
+}
+header .cta:hover {
+  transform: scale(0.9);
+  background-color: transparent;
+  opacity: 0.5;
+}
+
+/* ============================= main section ====================================== */
+
+main {
+  width: 100vw;
+  padding-top: var(--header-height-mobile);
+  background: rgb(31, 31, 31);
+}
+main section {
+  scroll-margin-top: 80px;
+  padding: 2rem 0;
+  width: 100%;
+  min-height: 70vh;
+
+  box-sizing: border-box;
+}
+.section-headigns {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  color: var(--color-bg-muted);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ============================= footer ====================================== */
+
+footer,
+.branding,
+.ftr-data-holder {
+  flex-direction: column;
+}
+footer {
+  background-color: rgb(11, 11, 11);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+.ftr-data-holder {
+  width: 100%;
+}
+.branding {
+  font-size: 1.2rem;
+  gap: 1rem;
+  font-weight: bold;
+  color: white;
+  width: 100%;
+  border-bottom: 1px solid gray;
+  padding-bottom: 1rem;
+}
+
+.footer-logo img {
+  width: 5rem;
+  display: none;
+}
+.footer-socials {
+  gap: 10px;
+}
+.footer-socials a {
+  background-color: rgb(52, 52, 52);
+  display: grid;
+  padding: 6px;
+  border-radius: 50%;
+}
+.footer-socials svg {
+  width: 1.5rem;
+  color: var(--color-accent-primary);
+  display: inline-block;
+}
+.footer-links {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(var(--min-width-footer), auto)
+  );
+
+  gap: var(--gap-footer-links);
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  text-align: center;
+  color: white;
+  border-bottom: 1px solid rgb(52, 52, 52);
+}
+.footer-links h4 {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+.footer-links li {
+  margin-bottom: 10px;
+}
+.footer-links li a {
+  color: rgba(255, 255, 255, 0.684);
+}
+.copy-right {
+  padding-top: 2rem;
+}
+footer > p {
+  color: white;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+footer > p a {
+  color: rgba(255, 255, 255, 0.684);
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --min-width-footer: 150px;
+    --gap-footer-links: 0rem;
+  }
+  header {
+    height: var(--header-height-tab);
+    gap: 5rem;
+  }
+  header .cta {
+    border-radius: 30px;
+    border: 3px solid var(--color-accent-primary);
+    gap: 5px;
+    box-shadow: none;
+  }
+  header .cta span {
+    display: inline-block;
+  }
+  header .cta svg {
+    width: 1.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links {
+    display: grid;
+  }
+  .branding img {
+    display: block;
+    width: 70px;
+  }
+  .footer-logo {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(52, 52, 52);
+  }
+}
+@media screen and (min-width: 1024px) {
+  .menu-toggle,
+  .menu-close,
+  .menu-logo {
+    display: none;
+  }
+  .logo-holder h4 {
+    display: block;
+  }
+  header {
+    padding: 0 2rem;
+    justify-content: center;
+    gap: 5rem;
+    height: var(--header-height-pc);
+  }
+
+  .down-arrow {
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+  }
+  header .cta span,
+  .logo-holder img {
+    display: inline-block;
+  }
+  header .logo-holder {
+    margin-right: 5vw;
+  }
+
+  nav {
+    position: static;
+  }
+  nav,
+  nav > ul {
+    height: fit-content;
+    width: fit-content;
+
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    transform: translateX(0);
+  }
+  .nav-list {
+    flex-direction: row;
+    background: transparent;
+    gap: 2rem;
+    overflow-y: visible;
+  }
+
+  .menu-links {
+    padding: 10px 10px 10px 0;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    border: none;
+    width: fit-content;
+  }
+  .list-heading {
+    display: flex;
+  }
+
+  .menu-links:hover .list-heading {
+    opacity: 0.6;
+  }
+  .menu-links:hover .dropdown {
+    display: flex;
+  }
+  .down-arrow {
+    display: inline-block;
+  }
+  .menu-links:hover .down-arrow {
+    transform: rotateZ(180deg);
+    background-color: rgb(59, 59, 59);
+    color: var(--color-bg-muted);
+  }
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: fit-content;
+    text-wrap: nowrap;
+    padding: 1.5rem 1.5rem;
+    border: 1px solid #515151;
+    display: none;
+    border-radius: 10px;
+    background-color: #171717;
+  }
+  .dropdown li {
+    display: flex;
+    align-items: center;
+  }
+  .dropdown li a {
+    padding: 13px 10px;
+    min-width: 15ch;
+  }
+  .dropdown.open-on-screen {
+    display: flex;
+  }
+
+  .ftr-data-holder {
+    flex-direction: row;
+    border-bottom: 1px solid rgb(52, 52, 52);
+  }
+  .branding {
+    border: none;
+    min-width: 30%;
+  }
+  .footer-logo {
+    padding-bottom: 1rem;
+    /* margin-bottom: 1rem; */
+    border-bottom: 1px solid rgb(52, 52, 52);
+    gap: 1rem;
+  }
+  .branding img {
+    display: block;
+    width: 3rem;
+  }
+  .branding h3 {
+    font-size: 1.5rem;
+  }
+  .footer-links {
+    padding-left: 0;
+    padding-right: 0;
+    min-width: 60%;
+    border: none;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .menu-links {
+    font-weight: normal;
+  }
+}
+
+/* ============================= smooth transition   ====================================== */
+
+header .cta,
+footer a,
+.footer-socials svg {
+  transition: all 0.3s ease;
+}
+
+/* ============================= hover and click effects   ====================================== */
+
+footer a:hover {
+  opacity: 0.5;
+}
+footer .footer-socials a:hover svg {
+  transform: scale(0.8);
+  color: white;
+}
+footer .footer-socials a:hover {
+  opacity: 1;
+  background-color: rgb(27, 27, 27);
+}
+/* ============================= toggle classes ====================================== */
+.show-menu {
+  transform: translateX(0);
+}
